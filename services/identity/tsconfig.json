@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "es2017",
+    "module": "commonjs",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "./dist",
+    "rootDir": "../..",
+    "baseUrl": "../..",
+    "noEmit": false,
+    "paths": {
+      "@shared/*": ["shared/*"],
+      "@types/*": ["shared/types/*"],
+      "*": ["*", "services/identity/src/*", "shared/*"]
+    }
+  },
+  "include": ["src/**/*", "../../shared/**/*"],
+  "exclude": ["node_modules"]
+}

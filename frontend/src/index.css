@@ -1,0 +1,71 @@
+
+@import './assets/fonts/AtFontFace.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Vazirmatn', 'B Nazanin', sans-serif;
+}
+
+/* Fix for details summary icon rotation in accordions */
+details > summary {
+  list-style: none; /* Hide the default marker */
+}
+details > summary::-webkit-details-marker {
+  display: none; /* Hide the default marker in WebKit */
+}
+details[open] > summary .accordion-icon {
+  transform: rotate(-90deg);
+}
+
+/* CKEditor RTL fix */
+.ck-editor__editable_inline {
+    text-align: right !important;
+    direction: rtl !important;
+}
+
+/* Modal styles */
+@layer components {
+  .modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 transition-opacity;
+  }
+  .modal-content {
+    @apply bg-white rounded-lg shadow-xl w-full transform transition-all;
+  }
+}
+
+.fade-enter {
+  opacity: 0;
+}
+.fade-enter-active {
+  opacity: 1;
+  transition: opacity 200ms;
+}
+.fade-exit {
+  opacity: 1;
+}
+.fade-exit-active {
+  opacity: 0;
+  transition: opacity 200ms;
+}
+
+.slide-enter {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+.slide-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 200ms, transform 200ms;
+}
+.slide-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+.slide-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 200ms, transform 200ms;
+}

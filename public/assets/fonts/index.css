@@ -1,0 +1,71 @@
+
+@font-face {
+  font-family: 'IRANSansX';
+  src: url('/fonts/IRANSansX-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansX';
+  src: url('/fonts/IRANSansX-Bold.woff2') format('woff2');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { 
+  background-color: #f3f4f6; /* bg-gray-100 */
+  font-family: 'IRANSansX', sans-serif;
+}
+
+@media print {
+  /* Hide everything on the page by default */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Make the printable area and all its children visible */
+  .printable-area, .printable-area * {
+    visibility: visible;
+  }
+
+  /* Reset styles for the modal container to allow natural document flow for printing */
+  .printable-modal-container {
+    position: static !important;
+    background: none !important;
+    display: block !important;
+    padding: 0 !important;
+  }
+  
+  .printable-modal-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+  
+  .printable-area {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Ensure elements marked as no-print are definitely not displayed */
+  .no-print { 
+    display: none !important; 
+  }
+
+  /* Set a clean white background for the printed page */
+  body {
+    background-color: white !important;
+  }
+}

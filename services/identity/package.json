@@ -1,0 +1,25 @@
+{
+  "name": "service-identity",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node dist/service-identity.js",
+    "dev": "ts-node-dev --respawn src/service-identity.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.19.2",
+    "typescript": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^20.11.5",
+    "@types/sqlite3": "^3.1.11",
+    "ts-node-dev": "^2.0.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "service-payroll",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node service-payroll.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.19.2"
+  }
+}
